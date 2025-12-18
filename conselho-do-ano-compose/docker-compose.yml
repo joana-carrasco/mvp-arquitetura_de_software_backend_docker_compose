@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ../conselho-do-ano-api
+    container_name: conselho-do-ano-backend
+    ports:
+      - "5000:5000"
+    restart: always
+    volumes:
+      
+      - ../conselho-do-ano-api/arcanos.db:/app/arcanos.db
+
+  frontend:
+    build: ../conselho-do-ano-frontend
+    container_name: conselho-do-ano-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: always

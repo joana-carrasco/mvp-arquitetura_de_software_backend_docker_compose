@@ -1,0 +1,66 @@
+Conselho do Ano – Equilíbrio e Terapia (Docker Compose)
+
+Este repositório contém exclusivamente o arquivo docker-compose.yml responsável por orquestrar a execução integrada do projeto Conselho do Ano – Equilíbrio e Terapia, desenvolvido como MVP da disciplina Arquitetura de Software – Pós-graduação em Engenharia de Software (PUC-Rio).
+
+Neste projeto o frontend e o backend estão organizados em repositórios independentes, cada um com seu próprio Dockerfile. Este repositório adicional existe apenas para facilitar a execução completa da aplicação com um único comando.
+
+Repositórios Relacionados
+
+ - Backend (API Flask): conselho-do-ano-api
+
+ - Frontend (HTML/CSS/JS + Nginx): conselho-do-ano-frontend
+
+Pré-requisitos
+
+ - Docker Desktop instalado
+
+ - Docker Compose habilitado
+
+ - Organização de Pastas
+
+Para executar o Docker Compose corretamente, os três repositórios devem estar no mesmo nível de diretório:
+
+equilibrio-e-terapia-poo/
+├── conselho-do-ano-api/
+├── conselho-do-ano-frontend/
+└── conselho-do-ano-compose/
+
+
+Execução da Aplicação Completa
+
+Acessar a pasta do compose:
+
+cd conselho-do-ano-compose
+
+
+Build e execução:
+
+docker compose build
+docker compose up
+
+
+Acessos
+
+Frontend: http://localhost:8080
+
+Backend (Swagger/OpenAPI): http://localhost:5000/openapi
+
+Validação Rápida
+
+Acessar o frontend e testar:
+
+ - Geração do Conselho do Ano
+
+ - Histórico de Conselhos
+
+ - Horóscopo Diário
+
+ - Acessar o Swagger para visualizar as rotas REST documentadas.
+
+Observações Arquiteturais
+
+O frontend é servido via Nginx e encaminha chamadas /api/* para o backend por meio da rede interna do Docker.
+
+O backend é uma API REST em Flask, responsável por regras de negócio, persistência em SQLite e integração com API externa.
+
+A arquitetura mantém os componentes desacoplados, conforme boas práticas.
